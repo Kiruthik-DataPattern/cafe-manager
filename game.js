@@ -217,6 +217,7 @@ function saveBest() {
 }
 
 function spawnParticles(x, y, color, count) {
+  if (REDUCE_MOTION) return;
   for (let i = 0; i < count; i++) {
     particles.push({
       x, y,
