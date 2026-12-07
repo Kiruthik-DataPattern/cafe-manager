@@ -279,7 +279,8 @@ function serve() {
 
   if (wanted === held) {
     const tip = level.patience > 0 ? Math.round(40 * clamp(patience / level.patience, 0, 1)) : 0;
-    score += 120 + tip;
+    const gained = 120 + tip;
+    score += gained;
     orderIndex += 1;
     cup = [];
     patience = level.patience;
@@ -290,7 +291,7 @@ function serve() {
     if (orderIndex >= orders.length) {
       completeLevel();
     } else {
-      setMessage('Order delivered' + (tip > 0 ? ' with a ' + tip + '-point timing tip' : '') + '. Next: ' + currentRecipe().label + '.');
+      setMessage('Order delivered (+' + gained + '). Next: ' + currentRecipe().label + '.');
       syncHud();
     }
   } else {
@@ -565,6 +566,9 @@ function drawStations() {
   for (const station of STATIONS) {
     const inRange = runState === 'play' && Math.abs(playerCenter() - station.x) <= REACH;
 
+    ctx.fillStyle = inRange ? COLORS.accent : 'rgba(239, 230, 213, 0.16)';
+    ctx.fillRect(station.x - REACH, FLOOR + 9, REACH * 2, 2);
+
     ctx.fillStyle = '#3a3227';
     ctx.fillRect(station.x - 38, 400, 76, 70);
     ctx.fillStyle = station.color;
@@ -660,6 +664,13 @@ function drawPlayer() {
     for (let i = 0; i < cup.length; i++) {
       ctx.fillStyle = stationById(cup[i]).color;
       ctx.fillRect(cx - 10 + i * 10, top - 13, 8, 8);
+    }
+    if (cup.length === 2) {
+      ctx.fillStyle = COLORS.brass;
+      ctx.font = '9px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('FULL', cx, top - 24);
+      ctx.textAlign = 'left';
     }
   }
   ctx.restore();
