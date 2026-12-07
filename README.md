@@ -13,7 +13,7 @@ Open `index.html` in a browser. No build step, dependencies or network access.
 | Action | Input |
 | --- | --- |
 | Move along the counter | `A` / `D` or `&larr;` / `&rarr;` |
-| Take an ingredient / serve at the hatch | `Space` |
+| Take an ingredient / serve at the hatch | `Space` or `Enter` |
 | Dump the current cup | `Q` |
 | Restart the shift | `R` or the restart button |
 

@@ -811,7 +811,7 @@ window.addEventListener('keydown', (event) => {
     restartLevel();
     return;
   }
-  if (event.code === 'Space' || event.code === 'KeyF') {
+  if (event.code === 'Space' || event.code === 'Enter' || event.code === 'KeyF') {
     event.preventDefault();
     if (!event.repeat) act();
     return;
