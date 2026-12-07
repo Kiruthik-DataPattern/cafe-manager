@@ -103,6 +103,8 @@ let elapsed = 0;
 let runState = 'play';
 let banner = { text: '', timer: 0 };
 let particles = [];
+let hatchFlash = 0;
+let hatchFlashColor = COLORS.signal;
 let player = null;
 let lastTime = 0;
 let accumulator = 0;
@@ -159,6 +161,8 @@ function loadLevel(index) {
   runState = 'play';
   banner = { text: level.name, timer: 2 };
   particles = [];
+  hatchFlash = 0;
+  hatchFlashColor = COLORS.signal;
   player = { x: 70, vx: 0, facing: 1, invuln: 0 };
 
   dom.objective.textContent = index === 0
@@ -275,6 +279,8 @@ function serve() {
     orderIndex += 1;
     cup = [];
     patience = level.patience;
+    hatchFlash = 0.5;
+    hatchFlashColor = COLORS.signal;
     spawnParticles(HATCH_X + 46, FLOOR - 60, COLORS.signal, 10);
     playTone('serve');
     if (orderIndex >= orders.length) {
@@ -287,6 +293,8 @@ function serve() {
     const expected = currentRecipe();
     const given = cup.map((id) => stationById(id).label).join(' + ');
     cup = [];
+    hatchFlash = 0.5;
+    hatchFlashColor = COLORS.hazard;
     damageSatisfaction('Wrong drink — ' + given + ' is not ' + expected.label + ' (' + expected.items.map((id) => stationById(id).label).join(' + ') + ').');
     playTone('bad');
     spawnParticles(HATCH_X + 46, FLOOR - 60, COLORS.hazard, 10);
@@ -393,6 +401,7 @@ function updateParticles(dt) {
 
 function update(dt) {
   banner.timer = Math.max(0, banner.timer - dt);
+  hatchFlash = Math.max(0, hatchFlash - dt);
 
   if (runState === 'play') {
     elapsed += dt;
@@ -584,6 +593,12 @@ function drawHatch() {
   ctx.fillRect(HATCH_X, 392, 96, 8);
   ctx.fillStyle = COLORS.accentDark;
   ctx.fillRect(HATCH_X + 10, 462, 76, 4);
+
+  if (hatchFlash > 0) {
+    ctx.strokeStyle = hatchFlashColor;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(HATCH_X + 6, 398, 84, 68);
+  }
 
   ctx.fillStyle = inRange ? COLORS.accent : COLORS.muted;
   ctx.font = '600 10px Consolas, monospace';
