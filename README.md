@@ -51,6 +51,7 @@ period so you can recover.
 - Up to 40 bonus points for serving the current order early in Rush Hour.
 - 8 points per remaining second when a shift is cleared.
 - 600 for clearing Training Shift, 1000 for clearing Rush Hour.
+- 150 per satisfaction point still intact when Rush Hour is cleared.
 - Best total is saved in the browser.
 
 The shift fails if the clock reaches zero or satisfaction reaches zero. Finish

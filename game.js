@@ -325,7 +325,7 @@ function completeLevel() {
     setMessage('Training shift cleared. Rush hour begins — orders now expire.');
     banner = { text: 'Rush Hour', timer: 2.2 };
   } else {
-    score += 1000;
+    score += 1000 + satisfaction * 150;
     saveBest();
     runState = 'win';
     setMessage('Shift complete. Six orders out, room happy. Press R to run it again.');
@@ -703,6 +703,11 @@ function drawOverlay() {
   ctx.fillStyle = COLORS.cream;
   ctx.font = '13px Consolas, monospace';
   ctx.fillText(runState === 'win' ? 'Score ' + padScore(score) + '  |  Best ' + padScore(bestScore) : 'Orders delivered: ' + orderIndex, W / 2, 282);
+  if (runState === 'win') {
+    ctx.fillStyle = COLORS.signal;
+    ctx.font = '11px Consolas, monospace';
+    ctx.fillText('Satisfaction kept: ' + satisfaction + ' / 3', W / 2, 302);
+  }
   ctx.fillStyle = COLORS.muted;
   ctx.fillText('Press R to restart', W / 2, 312);
   ctx.textAlign = 'left';
