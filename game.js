@@ -534,6 +534,14 @@ function drawTickets() {
       ctx.fillRect(x + 16, y + 82, w - 32, 6);
       ctx.fillStyle = ratio < 0.3 ? COLORS.hazard : COLORS.signal;
       ctx.fillRect(x + 16, y + 82, (w - 32) * ratio, 6);
+      if (ratio < 0.28) {
+        const blink = REDUCE_MOTION || Math.floor(elapsed * 5) % 2 === 0;
+        ctx.fillStyle = blink ? COLORS.hazard : COLORS.accentDark;
+        ctx.font = 'bold 9px Consolas, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText('HURRY', x + w - 16, y + 44);
+        ctx.textAlign = 'left';
+      }
     }
   }
 }
