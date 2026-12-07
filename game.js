@@ -284,8 +284,10 @@ function serve() {
       syncHud();
     }
   } else {
+    const expected = currentRecipe();
+    const given = cup.map((id) => stationById(id).label).join(' + ');
     cup = [];
-    damageSatisfaction('Wrong drink served. The customer sends it back.');
+    damageSatisfaction('Wrong drink — ' + given + ' is not ' + expected.label + ' (' + expected.items.map((id) => stationById(id).label).join(' + ') + ').');
     playTone('bad');
     spawnParticles(HATCH_X + 46, FLOOR - 60, COLORS.hazard, 10);
   }
