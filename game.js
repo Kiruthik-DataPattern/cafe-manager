@@ -105,6 +105,7 @@ let banner = { text: '', timer: 0 };
 let particles = [];
 let hatchFlash = 0;
 let hatchFlashColor = COLORS.signal;
+let blockerGrace = 0;
 let player = null;
 let lastTime = 0;
 let accumulator = 0;
@@ -163,6 +164,7 @@ function loadLevel(index) {
   particles = [];
   hatchFlash = 0;
   hatchFlashColor = COLORS.signal;
+  blockerGrace = index === 1 ? 2 : 0;
   player = { x: 70, vx: 0, facing: 1, invuln: 0 };
 
   dom.objective.textContent = index === 0
@@ -357,6 +359,7 @@ function blocked(playerRect, blocker) {
 }
 
 function updateBlockers(dt) {
+  if (blockerGrace > 0) return;
   for (const blocker of level.blockers) {
     blocker.x += blocker.dir * blocker.speed * dt;
     if (blocker.x <= blocker.min) {
@@ -404,6 +407,7 @@ function updateParticles(dt) {
 function update(dt) {
   banner.timer = Math.max(0, banner.timer - dt);
   hatchFlash = Math.max(0, hatchFlash - dt);
+  blockerGrace = Math.max(0, blockerGrace - dt);
 
   if (runState === 'play') {
     elapsed += dt;
@@ -662,8 +666,7 @@ function drawPlayer() {
 }
 
 function drawBlockers() {
-  for (const blocker of level.blockers) {
-    const y = FLOOR - blocker.h;
+  for (const blocker of level.blockers) {    const y = FLOOR - blocker.h;
     ctx.fillStyle = COLORS.steel;
     ctx.fillRect(blocker.x, y, blocker.w, blocker.h - 8);
     ctx.fillStyle = COLORS.hazard;
@@ -680,6 +683,13 @@ function drawBlockers() {
     ctx.arc(blocker.x + 12, FLOOR - 4, 2, 0, Math.PI * 2);
     ctx.arc(blocker.x + blocker.w - 12, FLOOR - 4, 2, 0, Math.PI * 2);
     ctx.fill();
+  }
+  if (blockerGrace > 0 && runState === 'play') {
+    ctx.fillStyle = COLORS.brass;
+    ctx.font = '10px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('TROLLEYS MOVING IN ' + blockerGrace.toFixed(1) + 's', W / 2, 364);
+    ctx.textAlign = 'left';
   }
 }
 
