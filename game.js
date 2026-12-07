@@ -829,6 +829,18 @@ window.addEventListener('focus', () => {
   paused = false;
 });
 
+if (document.addEventListener) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      paused = true;
+      input.left = false;
+      input.right = false;
+    } else {
+      paused = false;
+    }
+  });
+}
+
 for (const button of document.querySelectorAll('[data-key]')) {
   const action = button.dataset.key;
   if (action === 'left' || action === 'right') {
