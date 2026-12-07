@@ -185,6 +185,7 @@ function syncHud() {
   dom.level.textContent = (levelIndex + 1) + ' / 2';
   dom.orders.textContent = Math.min(orderIndex, orders.length) + ' / ' + orders.length;
   dom.time.textContent = formatTime(timeLeft);
+  dom.time.classList.toggle('low', runState === 'play' && timeLeft <= 15);
   dom.score.textContent = padScore(score);
   dom.best.textContent = 'BEST ' + padScore(bestScore);
 
